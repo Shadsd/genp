@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Генератор надёжных паролей с настройками">
+    <title>Генератор надёжных паролей</title>
+    
+    <!-- Подключаем CSS файл -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h1>
+            <span>🔐</span> ПарольGen
+        </h1>
+        <p>Создавай надёжные пароли за секунду</p>
+    </div>
+
+    <div class="content">
+        <!-- поле результата -->
+        <div class="password-area">
+            <div class="password-wrapper">
+                <input type="text" id="passwordOutput" readonly placeholder="Ваш пароль появится здесь...">
+                <button class="copy-btn" id="copyBtn">📋 Копировать</button>
+            </div>
+        </div>
+
+        <!-- Блок настроек -->
+        <div class="settings">
+            <!-- Длина пароля -->
+            <div class="setting-group">
+                <div class="label"><span>🔢</span> Длина пароля</div>
+                <div class="length-control">
+                    <input type="range" id="lengthSlider" min="4" max="40" value="16" step="1">
+                    <span id="lengthValue">16</span>
+                </div>
+            </div>
+
+            <!-- Наборы символов -->
+            <div class="setting-group">
+                <div class="label"><span>⚙️</span> Включить символы</div>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useUpper" checked> A-Z
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useLower" checked> a-z
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useDigits" checked> 0-9
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useSymbols"> !@#$%^&*
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Исключение похожих символов -->
+            <div class="setting-group">
+                <div class="label"><span>🔄</span> Исключить похожие символы</div>
+                <label class="checkbox-label" style="background:#f0f4fa;">
+                    <input type="checkbox" id="excludeAmbiguous"> il1Lo0O
+                </label>
+            </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+            🎲 Сгенерировать пароль
+        </button>
+        
+        <div style="text-align: center; margin-top: 14px;">
+            <span class="strength-hint">💡 Надёжный пароль минимум 12 символов + смесь символов</span>
+        </div>
+    </div>
+    
+    <footer>
+        ⚡ Простой генератор | Настрой под себя
+    </footer>
+</div>
+
+<!-- Уведомление о копировании -->
+<div id="toastMsg" class="toast-msg">✓ Скопировано!</div>
+
+<!-- Уведомление о генерации пароля -->
+<div id="generateToast" class="toast-msg generate-toast">🎲 Пароль сгенерирован!</div>
+
+<!-- Подключаем JavaScript файл -->
+<script src="js/script.js"></script>
+</body>
+</html>
